@@ -107,6 +107,27 @@ class ZipTests: XCTestCase {
         XCTAssertTrue(FileManager.default.fileExists(atPath: destinationPath.path))
     }
     
+    func testUnzipWithoutOverwriteDoesNotModifyExistingFiles() throws {
+        let filePath = url(forResource: "bb8", withExtension: "zip")!
+        let destinationPath = try autoRemovingSandbox()
+
+        // First extraction creates the files.
+        try Zip.unzipFile(filePath, destination: destinationPath, overwrite: true, password: "password", progress: nil)
+
+        let extractedFile = destinationPath.appendingPathComponent("3crBXeO.gif")
+        XCTAssertTrue(FileManager.default.fileExists(atPath: extractedFile.path))
+
+        // Replace an extracted file with sentinel content.
+        let sentinel = Data("sentinel".utf8)
+        try sentinel.write(to: extractedFile)
+
+        // Extracting again with overwrite: false must leave existing files untouched.
+        try Zip.unzipFile(filePath, destination: destinationPath, overwrite: false, password: "password", progress: nil)
+
+        let contents = try Data(contentsOf: extractedFile)
+        XCTAssertEqual(contents, sentinel)
+    }
+
     func testImplicitProgressUnzip() throws {
         let progress = Progress(totalUnitCount: 1)
 

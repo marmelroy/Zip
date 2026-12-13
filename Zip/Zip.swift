@@ -208,6 +208,7 @@ public class Zip {
             if fileManager.fileExists(atPath: fullPath) && !isDirectory && !overwrite {
                 unzCloseCurrentFile(zip)
                 ret = unzGoToNextFile(zip)
+                continue
             }
 
             var writeBytes: UInt64 = 0

@@ -25,6 +25,7 @@ extension ZipTests {
         ("testUnzip", testUnzip),
         ("testUnzipPermissions", testUnzipPermissions),
         ("testUnzipProtectsAgainstPathTraversal", testUnzipProtectsAgainstPathTraversal),
+        ("testUnzipWithoutOverwriteDoesNotModifyExistingFiles", testUnzipWithoutOverwriteDoesNotModifyExistingFiles),
         ("testUnzipWithUnsupportedPermissions", testUnzipWithUnsupportedPermissions),
         ("testZip", testZip),
         ("testZipUnzipPassword", testZipUnzipPassword),
